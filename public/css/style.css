@@ -1,0 +1,58 @@
+:root {
+    --bg-primary: #0f172a;
+    --bg-secondary: #1e293b;
+    --accent: #38bdf8;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-primary);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+.custom-nav {
+    background-color: rgba(15, 23, 42, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.hero-section {
+    min-height: 100vh;
+    background: radial-gradient(circle at top right, #1e3a8a 0%, #0f172a 60%);
+    padding-top: 80px;
+}
+
+.section-alt {
+    background-color: #131c31;
+}
+
+.skill-card, .project-card {
+    background-color: var(--bg-secondary);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    color: #fff;
+    transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.skill-card:hover, .project-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent);
+}
+
+.skill-badge {
+    background-color: rgba(56, 189, 248, 0.12);
+    color: #7dd3fc;
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    font-weight: 500;
+    padding: 0.45em 0.8em;
+}
+
+.form-control:focus {
+    background-color: #0f172a;
+    color: #fff;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 0.2rem rgba(56, 189, 248, 0.25);
+}
