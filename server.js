@@ -33,7 +33,8 @@ app.post('/send-email', async (req, res) => {
         res.status(500).json({ message: 'Something went wrong! Please try again later.' });
      }
      });
+     if(require.main === module) {
+     app.listen(PORT, () => console.log(`Server is running on port ${PORT}`));
+   }
+   module.exports = app;
 
-     app.listen(PORT, () => {
-        console.log(`Server is running on port ${PORT}`);
-     });
