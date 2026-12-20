@@ -56,3 +56,20 @@ body {
     border-color: var(--accent);
     box-shadow: 0 0 0 0.2rem rgba(56, 189, 248, 0.25);
 }
+.skill-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: rgba(56, 189, 248, 0.1);
+    color: #e2e8f0;
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    border-radius: 999px;
+    padding: 0.42rem 0.85rem;
+    font-size: 0.88rem;
+    font-weight: 500;
+}
+
+.skill-pill i {
+    font-size: 1.15rem;
+    line-height: 1;
+}
