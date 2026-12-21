@@ -1,12 +1,21 @@
+// js/main.js
 document.getElementById('contactForm').addEventListener('submit', async (e) => {
     e.preventDefault();
 
-    const submitBtn = document.getElementById('submitBtn');
-    const formAlert = document.getElementById('formAlert');
+    const submitBtn  = document.getElementById('submitBtn');
+    const formAlert  = document.getElementById('formAlert');
+    const nameEl     = document.getElementById('name');
+    const emailEl    = document.getElementById('email');
+    const phoneEl    = document.getElementById('phone');
+    const messageEl  = document.getElementById('message');
+
+    if (!nameEl || !emailEl || !phoneEl || !messageEl || !submitBtn || !formAlert) return;
+
     const payload = {
-        name: document.getElementById('name').value.trim(),
-        email: document.getElementById('email').value.trim(),
-        message: document.getElementById('message').value.trim()
+        name:    nameEl.value.trim(),
+        email:   emailEl.value.trim(),
+        phone:   phoneEl.value.trim(),      // ✅ restored
+        message: messageEl.value.trim()
     };
 
     submitBtn.disabled = true;
@@ -20,18 +29,25 @@ document.getElementById('contactForm').addEventListener('submit', async (e) => {
             body: JSON.stringify(payload)
         });
 
-        const data = await response.json();
+        // Safe parse — handles non-JSON error pages from Vercel
+        const rawText = await response.text();
+        let data = {};
+        try {
+            data = rawText ? JSON.parse(rawText) : {};
+        } catch {
+            data = { message: `Unexpected server response (HTTP ${response.status}).` };
+        }
 
-        if (response.ok) {
+        if (response.ok && data.success) {
             formAlert.className = 'alert alert-success mt-3 mb-0';
-            formAlert.textContent = data.message || 'Message bhej diya gaya hai!';
-            document.getElementById('contactForm').reset();
+            formAlert.textContent = data.message || 'Message sent successfully.';
+            e.target.reset();
         } else {
-            throw new Error(data.message || 'Kuch error aa gaya.');
+            throw new Error(data.message || `Request failed (HTTP ${response.status}).`);
         }
     } catch (error) {
         formAlert.className = 'alert alert-danger mt-3 mb-0';
-        formAlert.textContent = error.message || 'Server se connect nahi ho paya. Baad mein try karein.';
+        formAlert.textContent = error.message || 'Unable to reach server. Please try again later.';
     } finally {
         submitBtn.disabled = false;
         submitBtn.innerHTML = '<i class="bi bi-send me-2"></i>Send Message';

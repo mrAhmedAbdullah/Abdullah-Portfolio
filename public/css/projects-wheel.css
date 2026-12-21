@@ -5,7 +5,7 @@
     flex-direction: column;
     align-items: center;
     overflow: hidden;
-    padding-top: 10px;
+    padding-top: 6px;
 }
 
 .wheel-top-card {
@@ -14,38 +14,48 @@
     background: #1e293b;
     border: 1px solid #38bdf8;
     border-radius: 14px;
-    padding: 1.25rem;
-    margin-bottom: 1.5rem;
+    padding: 1.15rem;
+    margin-bottom: 0.4rem;
 }
 
 .wheel-arc {
     position: relative;
     width: 100%;
-    height: 210px;
-    height: auto;
+    height: 220px;
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: none; /* circular drag ke waqt browser scroll na kare */
+}
+
+.wheel-arc.is-dragging {
+    cursor: grabbing;
+}
+
+.wheel-arc.is-dragging .wheel-card {
+    transition: none; /* drag ke waqt instant CW/ACW response */
 }
 
 .wheel-card {
     position: absolute;
     left: 50%;
-    bottom: -95px;
+    bottom: -55px;
     width: 150px;
     height: 115px;
     margin-left: -75px;
-    transform-origin: 50% 240px;
+    transform-origin: 50% 210px;
     background: #0f172a;
     border: 1px solid rgba(56, 189, 248, 0.35);
     border-radius: 10px;
     padding: 0.65rem;
     color: #e2e8f0;
-    cursor: pointer;
-    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
     text-align: left;
 }
 
 .wheel-card.is-active {
     border-color: #38bdf8;
-    box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.3);
+    box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.32);
 }
 
 .inspector-panel {

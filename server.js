@@ -11,8 +11,8 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(express.static(path.join(__dirname, 'public')));
 
-app.post('/send-email', async (req, res) => {
-    const { name, email, message } = req.body;
+app.post('/api/contact', async (req, res) => {
+    const { name, email, phone, message } = parseBody(req);
     const transporter = nodemailer.createTransport({
         service: 'gmail',
         auth: {
@@ -25,7 +25,7 @@ app.post('/send-email', async (req, res) => {
         from: email,
         to: process.env.EMAIL_USER,
         subject: `Portfolio Inquiry from ${name}`,
-        text: `Name: ${name}\nEmail: ${email}\nMessage: ${message}`
+        text: `Name: ${name}\nEmail: ${email}\nPhone: ${phone}\nMessage: ${message}`
         });
         res.status(200).json({ message: 'Enquiry sent successfully' });
      } catch (error) {
@@ -37,4 +37,3 @@ app.post('/send-email', async (req, res) => {
      app.listen(PORT, () => console.log(`Server is running on port ${PORT}`));
    }
    module.exports = app;
-

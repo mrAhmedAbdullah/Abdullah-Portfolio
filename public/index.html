@@ -20,6 +20,7 @@
     <!-- Projects Wheel JS -->
     <script src="./js/projects-wheel.js" defer></script>
 </head>
+<!-- instead of first person like I, me ... we will use third person like he, him... -->
 
 <body data-bs-spy="scroll" data-bs-target="#navbar">
 
@@ -48,8 +49,8 @@
             <div class="row align-items-center">
                 <div class="col-lg-8">
                     <span class="badge bg-primary mb-3 px-3 py-2">Available for Java Backend & Full-Stack Roles</span>
-                    <h1 class="display-4 fw-bold mb-3">Hi, I'm <span class="text-info">Abdullah</span></h1>
-                    <h2 class="h4 text-light opacity-75 mb-4">Java Backend & Microservices Developer</h2>
+                    <h1 class="display-4 fw-bold mb-3">Hi, <span class="text-info">Abdullah</span></h1>
+                    <h2 class="h4 text-light opacity-75 mb-4 ">is a Java Backend & Microservices Developer</h2>
                     <p class="lead opacity-75 mb-4" style="max-width: 650px;">
                         B.Sc. CS graduate & MCA scholar specializing in building scalable REST APIs, microservices
                         architectures, and secure fintech/community ledger applications using Java, Spring Boot,
@@ -61,7 +62,7 @@
                             class="btn btn-outline-light btn-lg px-4">
                             <i class="bi bi-github me-2"></i>GitHub
                         </a>
-                        <a href="#contact" class="btn btn-outline-info btn-lg px-4">Hire Me</a>
+                        <a href="#contact" class="btn btn-outline-info btn-lg px-4">Hire him</a>
                     </div>
                 </div>
             </div>
@@ -127,28 +128,30 @@
     </section>
 
     <!-- Projects Section -->
-    <section id="projects" class="py-5 section-alt text-white" height="auto" width="auto">
-    <div class="container py-4">
-        <h2 class="text-center fw-bold mb-5">Projects <span class="text-info">Wheel</span></h2>
-        <div class="row g-4 align-items-center">
-            <div class="col-lg-8">
-                <div class="wheel-stage" >
-                    <div id="wheelTopCard" class="wheel-top-card"></div>
-                    <div id="wheelArc" class="wheel-arc my-5" aria-label="Rotating project cards"></div>
+    <section id="projects" class="py-5 section-alt text-white">
+        <div class="container py-4">
+            <h2 class="text-center fw-bold mb-5">Projects <span class="text-info">Wheel</span></h2>
+            <div class="row g-4 align-items-center">
+                <div class="col-lg-8">
+                    <div class="wheel-stage">
+                        <div id="wheelTopCard" class="wheel-top-card"></div>
+                        <div id="wheelArc" class="wheel-arc mb-5" aria-label="Rotating project cards"></div>
+                        <div id="fanSpinner" class="fan-spinner" role="slider"
+                            aria-label="Rotate fan clockwise or anti-clockwise" tabindex="0"></div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div id="projectInspector" class="inspector-panel"></div>
                 </div>
             </div>
-            <div class="col-lg-4">
-                <div id="projectInspector" class="inspector-panel"></div>
-            </div>
         </div>
-    </div>
-</section>
+    </section>
 
     <!-- Contact Section -->
     <section id="contact" class="py-5 bg-dark text-white">
         <div class="container py-4">
             <h2 class="text-center fw-bold mb-2">Get In <span class="text-info">Touch</span></h2>
-            <p class="text-center text-light opacity-75 mb-5">Have an opportunity or want to collaborate? Send me a
+            <p class="text-center text-light opacity-75 mb-5">Have an opportunity or want to collaborate? Send him a
                 message.</p>
             <div class="row justify-content-center">
                 <div class="col-lg-7">
@@ -162,6 +165,12 @@
                             <label class="form-label">Email</label>
                             <input type="email" id="email" class="form-control bg-dark text-white border-secondary"
                                 required placeholder="you@example.com">
+                        </div>
+                        <div class="mb-3">
+                            <label for="phone" class="form-label">Mobile Number</label>
+                            <input type="tel" id="phone" name="phone"
+                                class="form-control bg-dark text-white border-secondary"
+                                placeholder="+91 98765 43210 or +1 555 234 5678" autocomplete="tel" >
                         </div>
                         <div class="mb-3">
                             <label class="form-label">Message</label>
